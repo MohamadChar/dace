@@ -1,0 +1,326 @@
+world_name: university_floor
+resolution: 0.05
+grid:
+  width: 945
+  height: 665
+  origin:
+  - -23.625
+  - -16.625
+scan_height: 0.18
+robot_radius: 0.125
+explore_seed:
+- 0
+- 0
+shapes:
+  rasterized: 50
+  below_or_above_scan: []
+explorable_m2: 1400.628
+navigable_m2: 1330.358
+doorway_m2: 3.36
+rooms:
+  corridor:
+    explorable_m2: 307.8
+    navigable_m2: 288.21
+    shared: true
+  LH_A:
+    explorable_m2: 200.583
+    navigable_m2: 194.388
+    shared: false
+  LH_B:
+    explorable_m2: 200.583
+    navigable_m2: 194.388
+    shared: false
+  CR1:
+    explorable_m2: 77.308
+    navigable_m2: 73.773
+    shared: false
+  SR1:
+    explorable_m2: 39.86
+    navigable_m2: 36.47
+    shared: false
+  CR2:
+    explorable_m2: 77.308
+    navigable_m2: 73.773
+    shared: false
+  CR3:
+    explorable_m2: 77.308
+    navigable_m2: 73.773
+    shared: false
+  SR2:
+    explorable_m2: 39.86
+    navigable_m2: 36.47
+    shared: false
+  CR4:
+    explorable_m2: 77.308
+    navigable_m2: 73.773
+    shared: false
+  CR5:
+    explorable_m2: 68.458
+    navigable_m2: 65.123
+    shared: false
+  SR3:
+    explorable_m2: 38.935
+    navigable_m2: 35.645
+    shared: false
+  atrium:
+    explorable_m2: 84.568
+    navigable_m2: 80.928
+    shared: false
+  SR4:
+    explorable_m2: 38.935
+    navigable_m2: 35.645
+    shared: false
+  CR6:
+    explorable_m2: 68.458
+    navigable_m2: 65.123
+    shared: false
+doorway_components:
+- center:
+  - -18.5
+  - -7.0
+  area_m2: 0.1725
+  connects:
+  - CR1
+  - corridor
+- center:
+  - -11.5
+  - -7.0
+  area_m2: 0.1425
+  connects:
+  - SR1
+  - corridor
+- center:
+  - -4.5
+  - -7.0
+  area_m2: 0.1725
+  connects:
+  - CR2
+  - corridor
+- center:
+  - 4.5
+  - -7.0
+  area_m2: 0.1725
+  connects:
+  - CR3
+  - corridor
+- center:
+  - 11.5
+  - -7.0
+  area_m2: 0.1425
+  connects:
+  - SR2
+  - corridor
+- center:
+  - 18.5
+  - -7.0
+  area_m2: 0.1725
+  connects:
+  - CR4
+  - corridor
+- center:
+  - -15.5
+  - -4.0
+  area_m2: 0.1725
+  connects:
+  - CR5
+  - corridor
+- center:
+  - 0.0
+  - -4.0
+  area_m2: 0.4425
+  connects:
+  - atrium
+  - corridor
+- center:
+  - 8.25
+  - -4.0
+  area_m2: 0.1425
+  connects:
+  - SR4
+  - corridor
+- center:
+  - -8.25
+  - 4.0
+  area_m2: 0.1425
+  connects:
+  - SR3
+  - corridor
+- center:
+  - 0.0
+  - 4.0
+  area_m2: 0.4425
+  connects:
+  - atrium
+  - corridor
+- center:
+  - 15.5
+  - 4.0
+  area_m2: 0.1725
+  connects:
+  - CR6
+  - corridor
+- center:
+  - -17.0
+  - 7.0
+  area_m2: 0.2175
+  connects:
+  - LH_A
+  - corridor
+- center:
+  - -6.0
+  - 7.0
+  area_m2: 0.2175
+  connects:
+  - LH_A
+  - corridor
+- center:
+  - 6.0
+  - 7.0
+  area_m2: 0.2175
+  connects:
+  - LH_B
+  - corridor
+- center:
+  - 17.0
+  - 7.0
+  area_m2: 0.2175
+  connects:
+  - LH_B
+  - corridor
+notches_merged: 0
+door_checks:
+- name: LH_A_1
+  center:
+  - -17
+  - 7
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: LH_A_2
+  center:
+  - -6
+  - 7
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: LH_B_1
+  center:
+  - 6
+  - 7
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: LH_B_2
+  center:
+  - 17
+  - 7
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: CR1
+  center:
+  - -18.5
+  - -7
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: SR1
+  center:
+  - -11.5
+  - -7
+  axis: x
+  expected_m: 1.0
+  measured_m: 0.95
+  ok: true
+- name: CR2
+  center:
+  - -4.5
+  - -7
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: CR3
+  center:
+  - 4.5
+  - -7
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: SR2
+  center:
+  - 11.5
+  - -7
+  axis: x
+  expected_m: 1.0
+  measured_m: 0.95
+  ok: true
+- name: CR4
+  center:
+  - 18.5
+  - -7
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: CR5
+  center:
+  - -15.5
+  - -4
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: SR3
+  center:
+  - -8.25
+  - 4
+  axis: x
+  expected_m: 1.0
+  measured_m: 0.95
+  ok: true
+- name: atrium_N
+  center:
+  - 0
+  - 4
+  axis: x
+  expected_m: 3.0
+  measured_m: 2.95
+  ok: true
+- name: atrium_S
+  center:
+  - 0
+  - -4
+  axis: x
+  expected_m: 3.0
+  measured_m: 2.95
+  ok: true
+- name: SR4
+  center:
+  - 8.25
+  - -4
+  axis: x
+  expected_m: 1.0
+  measured_m: 0.95
+  ok: true
+- name: CR6
+  center:
+  - 15.5
+  - 4
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+inputs:
+  sdf: /workspaces/vscode_ros2_workspace_kilted/src/diffrobot_decentralized/worlds/world5_university_floor.sdf
+  sdf_sha256: ca8f52d7d6107414ab82eacab0552743a5534ab3bf020c6c2b7be04cecc8f0dd
+  config: /workspaces/vscode_ros2_workspace_kilted/src/exploration_eval/worlds/world5_university_floor/world.yaml
+  config_sha256: 8907db1c8d7ac822d91c9e0c8b35cabc402bd22a788f728601fd278068526d8a
+errors: []
+warnings: []

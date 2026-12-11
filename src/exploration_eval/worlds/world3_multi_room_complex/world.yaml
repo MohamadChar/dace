@@ -1,0 +1,55 @@
+# Ground-truth config for world3 (corridor loop + 10 rooms, 25 x 20 m).
+# Room rectangles and doors come from the floor-plan comment in the SDF and
+# were checked against the wall segments. Coordinates: world frame == global_odom.
+
+world_file: world3_multi_room_complex.sdf    # in diffrobot_decentralized/worlds/
+world_package: diffrobot_decentralized
+world_name: multi_room_complex               # must match <world name> (Gazebo topic names use it)
+
+resolution: 0.05        # m; same as the SLAM map / costmap
+scan_height: 0.18       # m; LiDAR height. Shapes crossing this height are obstacles
+robot_radius: 0.125     # m; for the navigable layer (0.25 m robot diameter)
+boundary_margin: 0.075  # m; half a wall. Cells within this of a room edge are door strips
+max_doorway_area: 1.0   # m^2; a larger unlabeled patch means a room rectangle is wrong
+explore_seed: [-2.25, 0.0]   # any free point inside the building (here: the spawn area)
+
+# Rooms. rects: [xmin, xmax, ymin, ymax], measured on wall center lines.
+# shared: true marks transit areas (excluded from room-overlap metrics).
+rooms:
+  - {name: corridor,       shared: true,
+     rects: [[-8, 8, 4, 6], [-8, 8, -6, -4], [-8, -6, -6, 6], [6, 8, -6, 6]]}
+  - {name: R1_grand_hall,  rects: [[-12.5, -2, 6, 10]]}
+  - {name: R2_library,     rects: [[2, 12.5, 6, 10]]}
+  - {name: R3_alcove,      rects: [[-2, 2, 6, 10]]}
+  - {name: R4_workshop,    rects: [[-12.5, -3, -10, -6]]}
+  - {name: R5_lab,         rects: [[3, 12.5, -10, -6]]}
+  - {name: R6_utility,     rects: [[-3, 3, -10, -6]]}
+  - {name: R7_west_wing,   rects: [[-12.5, -8, -6, 6]]}
+  - {name: R8_server_room, rects: [[8, 12.5, 0, 6]]}
+  - {name: R9_office,      rects: [[8, 12.5, -6, 0]]}
+  - {name: R10_central,    rects: [[-6, 6, -4, 4]]}
+
+# Door width checks: free run through `center` along `axis`.
+# The raster loses half a cell on each side, so 1.5 m measures 1.45 m;
+# a check passes within one cell.
+door_checks:
+  - {name: R1,       center: [-5.0, 6.0],  axis: x, width: 1.5}
+  - {name: R3,       center: [0.0, 6.0],   axis: x, width: 1.0}
+  - {name: R2,       center: [5.0, 6.0],   axis: x, width: 1.5}
+  - {name: R4,       center: [-5.5, -6.0], axis: x, width: 1.5}
+  - {name: R6,       center: [0.0, -6.0],  axis: x, width: 1.0}
+  - {name: R5,       center: [5.5, -6.0],  axis: x, width: 1.5}
+  - {name: R7,       center: [-8.0, 0.0],  axis: y, width: 1.5}
+  - {name: R9,       center: [8.0, -3.0],  axis: y, width: 1.0}
+  - {name: R8,       center: [8.0, 3.0],   axis: y, width: 1.5}
+  - {name: R10_north, center: [0.0, 4.0],  axis: x, width: 1.5}
+  - {name: R10_south, center: [0.0, -4.0], axis: x, width: 1.5}
+  - {name: R10_west,  center: [-6.0, 0.0], axis: y, width: 1.5}
+  - {name: R10_east,  center: [6.0, 0.0],  axis: y, width: 1.5}
+
+# Where run_batch places the robots at the start (seeded random poses).
+# Inside R10 (the central hall), >= 0.4 m from any obstacle, >= 1 m apart.
+start_area:
+  rects: [[-5.0, 5.0, -3.0, 3.0]]
+  clearance: 0.4
+  spacing: 1.0

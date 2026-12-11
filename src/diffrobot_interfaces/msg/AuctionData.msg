@@ -1,0 +1,3 @@
+geometry_msgs/PoseArray sorted_frontiers
+float64[] sorted_frontier_scores
+geometry_msgs/Point robot_position

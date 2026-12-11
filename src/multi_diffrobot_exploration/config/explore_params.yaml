@@ -1,0 +1,97 @@
+/**:
+  ros__parameters:
+    map_resolution: 0.05 # needed by all layers
+    multi_robot_aware: true
+    use_sim_time: true
+    global_costmap_topic: "global_costmap/costmap" # can also be from the raw map; needed by frontier_auction, frontier_detection and frontier_selection
+    same_centroid_checking_tolerance: 15.0 # needed by frontier_auction and frontier_selection
+    active_frontier_broadcast_period: 1.0
+    local_blacklist_checking_tolerance: 20.0 # cells; needed by frontier_auction and frontier_detection (claim matching)
+    # --- claim coordination (frontier_detection, frontier_selection, frontier_auction) ---
+    claim_timeout: 3.0 # s without an /active_frontier refresh before a claim is dropped
+    claim_priority_epsilon: 0.5 # s; claims made closer together than this are tied -> higher robot_id keeps the area
+    claim_region_refresh_sec: 2.0 # recompute a claim's region at least this often (map keeps growing)
+    claim_inner_radius: 2.0 # m geodesic; full penalty inside
+    claim_outer_radius: 5.0 # m geodesic; penalty fades to 0 here (also the BFS bound)
+    claim_passable_cost: 85 # keep equal to lethal_cost_threshold
+    claim_stop_at_doorways: true
+    claim_doorway_max_width: 0.7 # m; free gap left AFTER inflation, not wall-to-wall width
+    claim_linger_sec: 3.0 # s a released claim (goal reached/aborted) keeps protecting its area; ~1 auction round + margin
+    claim_conflict_min_overlap: 1.0 # m^2; two claim regions sharing this much area count as the same room
+    claim_doorway_min_depth: 0.5 # m; a claim sitting in a doorway still expands into its room
+    claim_unknown_cost: 2.0 # cost per metre of unknown space in claim/deferral regions; 0 = unknown blocks
+    # --- baselines and robustness experiments (all off by default) ---
+    coordination_method: "claims" # "claims" = our method; "burgard" = Burgard et al. 2005 baseline (burgard_* in frontier_auction); "burgard_ig" = Burgard's assignment with our utility (score)
+    msg_drop_prob: 0.0 # simulated loss of incoming coordination messages (bids, heartbeats, claims), per message
+    msg_drop_seed: 0 # run_batch sets it to the run's seed when loss is on
+    disconnect_robot: "" # robot that hears nobody and is heard by nobody during the window
+    disconnect_start_s: 0.0 # sim time
+    disconnect_duration_s: 0.0 # 0 = no window
+
+$(var namespace)/frontier_detection:
+  ros__parameters:
+    frontier_cell_detection_threshold: 80 # 0 meaning only free cells and 100 meaning occupied
+    min_frontier_size: 10
+    local_processing_range: 7.5
+    processing_frequency: 1.5
+    use_bounding_rectangle: false
+    map_edge_margin: 3
+    lethal_cost_threshold: 85
+    clearance_check_radius_cells: 2 # how far to look when checking for lethal cells around frontier cell candidate
+    use_eight_connected: true
+    min_unknown_neighbors: 1
+    robot_clearance_radius: 0.15
+    frontier_match_distance: 0.5
+    min_observations_to_confirm: 2
+    max_missed_cycles: 3
+    max_tracked_frontiers: 50
+    scan_mode_yield_weight: 0.5 # frontiers with a claim penalty weight >= this don't keep the robot in local mode
+    info_gain_num_rays: 32
+    info_gain_ray_range: 4.0 # m
+    min_info_gain_cells: 40.0 # tune: log gains for one run, set it between noise and real frontiers
+    max_free_lead_cells: 15
+
+$(var namespace)/frontier_selection:
+  ros__parameters:
+    compute_path_range: 5.0
+    correction_factor: 1.5
+    info_gain_weight: 1.0
+    distance_weight: 1.0
+    hysteresis_factor: 1.5
+    claim_penalty_m: 4.0 # extra metres of "travel" for a frontier fully inside a yielded claim's area
+
+$(var namespace)/frontier_auction:
+  ros__parameters:
+    missed_rounds_threshold: 2
+    global_blacklist_checking_tolerance: 5.0
+    auction_blacklist_timeout: 30.0
+    robot_proximity_tolerance: 30.0
+    los_blocking_threshold: 99.0
+    proximity_closer_ratio: 1.2
+    proximity_min_gap: 0.10
+    max_consecutive_suppressions: 3
+    enable_claim_deferral: true
+    claim_conflict_radius: 3.5 # m geodesic; same-round winners closer than this -> lower-priority robot sits out
+    max_consecutive_deferrals: 4 # safety valve, like max_consecutive_suppressions
+    deferral_hold_sec: 3.0 # deferred frontier is skipped this long (about one auction round + margin)
+    # --- decentralised auction rounds ---
+    round_period: 2.0 # s; one bid + evaluate cycle
+    bid_window: 0.8 # s from round start in which robots start bidding
+    round_guard: 0.2 # s after the bid window before the deadline; keep above clock skew + latency
+    join_delay_rounds: 1 # full rounds a new robot announces itself before its first bid
+    heartbeat_period: 0.5 # s
+    heartbeat_timeout: 3.0 # s; peer dropped after this much silence
+    expected_robots: 0 # wait for this many ready robots before the first bid; 0 = start right away
+    startup_grace_sec: 10.0 # s; stop waiting for expected_robots after this
+    empty_rounds_to_finish: 2 # rounds with no frontiers before this robot ends exploration
+    round_tick_period: 0.05 # s
+    # --- Burgard baseline (only with coordination_method: burgard) ---
+    burgard_beta: 1.0 # utility vs. path cost (per metre); paper default 1
+    burgard_sensor_range: 12.0 # m; LiDAR max range, P(d) = 1 - d / range
+    burgard_reassign_period: 10.0 # s; reassign at the latest after this (also whenever a robot needs a target)
+    burgard_match_distance: 1.0 # m; frontiers of different robots closer than this are one target
+
+$(var namespace)/frontier_goal_sender:
+  ros__parameters:
+    blacklist_timeout_sec: 30.0
+    return_to_init: true

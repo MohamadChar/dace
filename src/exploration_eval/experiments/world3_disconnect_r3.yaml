@@ -1,0 +1,20 @@
+# Q6 robustness: disconnection, world3, 3 robots, seeds 1-10, DACE ("ours") and Burgard.
+# robot2 hears nobody and nobody hears it (coordination messages only: bids, heartbeats,
+# claims, Burgard bids) from 150 s to 210 s of simulation time, then rejoins. The robots
+# start moving ~30-60 s after the simulation starts, so the outage begins mid-exploration;
+# the exact offset per run follows from t0_sim in each run's summary.
+# Reference without disconnection = the existing world3_cmp_r3 runs ("ours", "burgard", same seeds).
+#   ros2 run exploration_eval run_batch src/exploration_eval/experiments/world3_disconnect_r3.yaml --dry-run
+name: world3_disconnect_r3
+worlds: [world3_multi_room_complex]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours_disc:
+    overrides:
+      "*": { disconnect_robot: robot2, disconnect_start_s: 150.0, disconnect_duration_s: 60.0 }
+  burgard_disc:
+    overrides:
+      "*": { coordination_method: burgard, disconnect_robot: robot2, disconnect_start_s: 150.0, disconnect_duration_s: 60.0 }
+timeout_s: 1800
+home_cap_s: 180

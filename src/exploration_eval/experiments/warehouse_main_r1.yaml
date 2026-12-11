@@ -1,0 +1,10 @@
+# Main dataset: warehouse, 1 robot.
+# timeout_s is about twice the normal finish time, so a stuck run does not take hours.
+name: warehouse_main_r1
+worlds: [world6_warehouse]
+robots: [1]
+seeds: [1, 2, 3, 4, 5]
+methods:
+  ours: {}
+timeout_s: 10800
+home_cap_s: 900

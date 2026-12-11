@@ -1,0 +1,15 @@
+# Q5 ablations, third world: hospital, 3 robots, s1-10 (as university_ablation_r3).
+# Reference: hospital_cmp_r3 (ours; same seeds).
+name: hospital_ablation_r3
+worlds: [world4_hospital_ward]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours_nodefer:
+    overrides:
+      frontier_auction: { enable_claim_deferral: false }
+  ours_nopenalty:
+    overrides:
+      frontier_selection: { claim_penalty_m: 0.0 }
+timeout_s: 3000
+home_cap_s: 900

@@ -1,0 +1,13 @@
+# Uncoordinated baseline (shared maps, independent decisions), world3, 2 robots.
+#   ros2 run exploration_eval run_batch world3_uncoord_2robots --dry-run
+#   ros2 run exploration_eval run_batch world3_uncoord_2robots
+name: world3_uncoord_2robots
+worlds: [world3_multi_room_complex]
+robots: [2]
+seeds: [1]
+methods:
+  uncoord:
+    overrides:
+      "*": { multi_robot_aware: false }
+timeout_s: 1200 # sim s from exploration start
+home_cap_s: 180 # sim s waiting for robots to get home after finishing

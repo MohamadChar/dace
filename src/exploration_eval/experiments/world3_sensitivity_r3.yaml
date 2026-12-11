@@ -1,0 +1,26 @@
+# Q7 sensitivity, world3, 3 robots, seeds 1-10, DACE with one coordination parameter changed:
+#   ours_p2   = claim penalty p = 2 m        (default 4 m; frontier_selection claim_penalty_m)
+#   ours_p6   = claim penalty p = 6 m
+#   ours_r35  = claim outer radius 3.5 m     (default 5 m; read by frontier_selection AND frontier_detection -> "*")
+#   ours_r10  = claim outer radius 10 m
+# Reference = the existing world3_cmp_r3 runs ("ours", same seeds, same start poses).
+#   ros2 run exploration_eval run_batch src/exploration_eval/experiments/world3_sensitivity_r3.yaml --dry-run
+name: world3_sensitivity_r3
+worlds: [world3_multi_room_complex]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours_p2:
+    overrides:
+      frontier_selection: { claim_penalty_m: 2.0 }
+  ours_p6:
+    overrides:
+      frontier_selection: { claim_penalty_m: 6.0 }
+  ours_r35:
+    overrides:
+      "*": { claim_outer_radius: 3.5 }
+  ours_r10:
+    overrides:
+      "*": { claim_outer_radius: 10.0 }
+timeout_s: 1800
+home_cap_s: 180

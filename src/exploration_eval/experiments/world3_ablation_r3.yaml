@@ -1,0 +1,18 @@
+# Q5 ablations, world3, 3 robots, seeds 1-10, DACE with one mechanism switched off:
+#   ours_nodefer  = same-round claim deferral off (frontier_auction enable_claim_deferral: false)
+#   ours_nopenalty = soft claim penalty off (frontier_selection claim_penalty_m: 0)
+# Reference = the existing world3_cmp_r3 runs ("ours", same seeds, same start poses).
+#   ros2 run exploration_eval run_batch src/exploration_eval/experiments/world3_ablation_r3.yaml --dry-run
+name: world3_ablation_r3
+worlds: [world3_multi_room_complex]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours_nodefer:
+    overrides:
+      frontier_auction: { enable_claim_deferral: false }
+  ours_nopenalty:
+    overrides:
+      frontier_selection: { claim_penalty_m: 0.0 }
+timeout_s: 1800
+home_cap_s: 180

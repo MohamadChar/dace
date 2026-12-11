@@ -1,0 +1,23 @@
+# Q6 robustness, second world: university, 3 robots, seeds 1-10, DACE ("ours") and Burgard.
+# Robot failure (as world3_failure_r3: robot2's exploration killed 120 s after t0) and 50 % message
+# loss (as world3_loss_r3). Reference without failure/loss = university_cmp_r3 (same seeds).
+#   ros2 run exploration_eval run_batch src/exploration_eval/experiments/university_robust_r3.yaml --dry-run
+name: university_robust_r3
+worlds: [world5_university_floor]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours_fail:
+    failure: { robot: robot2, after_s: 120 }
+  burgard_fail:
+    overrides:
+      "*": { coordination_method: burgard }
+    failure: { robot: robot2, after_s: 120 }
+  ours_l50:
+    overrides:
+      "*": { msg_drop_prob: 0.5 }
+  burgard_l50:
+    overrides:
+      "*": { coordination_method: burgard, msg_drop_prob: 0.5 }
+timeout_s: 1800
+home_cap_s: 900

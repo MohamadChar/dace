@@ -1,0 +1,3 @@
+uint32 round_id
+uint8 transition
+uint32 num_robots

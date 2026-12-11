@@ -1,0 +1,22 @@
+# Q6 robustness, third world: hospital, 3 robots, s1-10, DACE and Burgard.
+# Robot failure (robot2 killed at t0 + 120 s) and 50 % message loss (as university_robust_r3).
+# Reference: hospital_cmp_r3 (ours, burgard; same seeds).
+name: hospital_robust_r3
+worlds: [world4_hospital_ward]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours_fail:
+    failure: { robot: robot2, after_s: 120 }
+  burgard_fail:
+    overrides:
+      "*": { coordination_method: burgard }
+    failure: { robot: robot2, after_s: 120 }
+  ours_l50:
+    overrides:
+      "*": { msg_drop_prob: 0.5 }
+  burgard_l50:
+    overrides:
+      "*": { coordination_method: burgard, msg_drop_prob: 0.5 }
+timeout_s: 3000
+home_cap_s: 900

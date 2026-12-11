@@ -1,0 +1,11 @@
+# 10 runs of DACE on world3 with 2 robots.
+#   ros2 run exploration_eval run_batch world3_ours_2robots --dry-run
+#   ros2 run exploration_eval run_batch world3_ours_2robots
+name: world3_ours_2robots
+worlds: [world3_multi_room_complex]
+robots: [2]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours: {}                # default parameters (explore_params.yaml)
+timeout_s: 1200           # sim s from exploration start
+home_cap_s: 180           # sim s waiting for robots to get home after finishing

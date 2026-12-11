@@ -1,0 +1,11 @@
+# Methods comparison: world3, 3 robots, one build, all methods in one batch (paired by seed).
+name: world3_cmp_r3
+worlds: [world3_multi_room_complex]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+methods:
+  ours: {}
+  burgard: {overrides: {"*": {coordination_method: burgard}}}
+  uncoord: {overrides: {"*": {multi_robot_aware: false}}}
+timeout_s: 1800
+home_cap_s: 180

@@ -1,0 +1,14 @@
+# Q3 coordination or utility: hybrid "burgard_ig" = Burgard's greedy assignment with DACE's
+# frontier score (no claim penalty, no hysteresis), world3, 3 robots, seeds 1-20.
+# Reference = the existing world3_cmp_r3 runs ("ours", "burgard", seeds 1-20, same start poses).
+#   ros2 run exploration_eval run_batch src/exploration_eval/experiments/world3_hybrid_r3.yaml --dry-run
+name: world3_hybrid_r3
+worlds: [world3_multi_room_complex]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+methods:
+  burgard_ig:
+    overrides:
+      "*": { coordination_method: burgard_ig }
+timeout_s: 1800
+home_cap_s: 180

@@ -1,0 +1,2 @@
+std_msgs/Header header
+float64 explored_area_m2

@@ -1,0 +1,642 @@
+world_name: hospital_ward
+resolution: 0.05
+grid:
+  width: 1385
+  height: 345
+  origin:
+  - -34.625
+  - -8.625
+scan_height: 0.18
+robot_radius: 0.125
+explore_seed:
+- 0
+- 3
+shapes:
+  rasterized: 84
+  below_or_above_scan: []
+explorable_m2: 996.445
+navigable_m2: 914.03
+doorway_m2: 5.79
+rooms:
+  corridor:
+    explorable_m2: 152.663
+    navigable_m2: 142.063
+    shared: true
+  N01:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  N02:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  N03:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  N04:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  N05:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  N06:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  N07:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  N08:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  N09:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  N10:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  N11:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  N12:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  N13:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  N14:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  S01:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  S02:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  S03:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  S04:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  S05:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  S06:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  S07:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  S08:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  S09:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  S10:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  S11:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  S12:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  S13:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  S14:
+    explorable_m2: 23.398
+    navigable_m2: 21.023
+    shared: false
+  U1_clean_utility:
+    explorable_m2: 24.578
+    navigable_m2: 22.523
+    shared: false
+  U2_staff_room:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  U3_soiled_utility:
+    explorable_m2: 25.603
+    navigable_m2: 23.643
+    shared: false
+  lobby:
+    explorable_m2: 76.21
+    navigable_m2: 72.02
+    shared: false
+doorway_components:
+- center:
+  - -33.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S01
+  - corridor
+- center:
+  - -29.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S02
+  - corridor
+- center:
+  - -25.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S03
+  - corridor
+- center:
+  - -21.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S04
+  - corridor
+- center:
+  - -17.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S05
+  - corridor
+- center:
+  - -13.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S06
+  - corridor
+- center:
+  - -9.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S07
+  - corridor
+- center:
+  - -4.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - U1_clean_utility
+  - corridor
+- center:
+  - 0.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - U2_staff_room
+  - corridor
+- center:
+  - 4.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - U3_soiled_utility
+  - corridor
+- center:
+  - 7.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S08
+  - corridor
+- center:
+  - 11.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S09
+  - corridor
+- center:
+  - 15.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S10
+  - corridor
+- center:
+  - 19.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S11
+  - corridor
+- center:
+  - 23.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S12
+  - corridor
+- center:
+  - 27.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S13
+  - corridor
+- center:
+  - 31.0
+  - -1.2
+  area_m2: 0.1725
+  connects:
+  - S14
+  - corridor
+- center:
+  - -33.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N01
+  - corridor
+- center:
+  - -29.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N02
+  - corridor
+- center:
+  - -25.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N03
+  - corridor
+- center:
+  - -21.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N04
+  - corridor
+- center:
+  - -17.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N05
+  - corridor
+- center:
+  - -13.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N06
+  - corridor
+- center:
+  - -9.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N07
+  - corridor
+- center:
+  - 0.0
+  - 1.2
+  area_m2: 0.4425
+  connects:
+  - corridor
+  - lobby
+- center:
+  - 7.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N08
+  - corridor
+- center:
+  - 11.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N09
+  - corridor
+- center:
+  - 15.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N10
+  - corridor
+- center:
+  - 19.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N11
+  - corridor
+- center:
+  - 23.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N12
+  - corridor
+- center:
+  - 27.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N13
+  - corridor
+- center:
+  - 31.0
+  - 1.2
+  area_m2: 0.1725
+  connects:
+  - N14
+  - corridor
+notches_merged: 0
+door_checks:
+- name: N01
+  center:
+  - -33
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N02
+  center:
+  - -29
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N03
+  center:
+  - -25
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N04
+  center:
+  - -21
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N05
+  center:
+  - -17
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N06
+  center:
+  - -13
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N07
+  center:
+  - -9
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N08
+  center:
+  - 7
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N09
+  center:
+  - 11
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N10
+  center:
+  - 15
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N11
+  center:
+  - 19
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N12
+  center:
+  - 23
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N13
+  center:
+  - 27
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: N14
+  center:
+  - 31
+  - 1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S01
+  center:
+  - -33
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S02
+  center:
+  - -29
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S03
+  center:
+  - -25
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S04
+  center:
+  - -21
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S05
+  center:
+  - -17
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S06
+  center:
+  - -13
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S07
+  center:
+  - -9
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S08
+  center:
+  - 7
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S09
+  center:
+  - 11
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S10
+  center:
+  - 15
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S11
+  center:
+  - 19
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S12
+  center:
+  - 23
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S13
+  center:
+  - 27
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: S14
+  center:
+  - 31
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: U1_clean_utility
+  center:
+  - -4
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: U2_staff_room
+  center:
+  - 0
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: U3_soiled_utility
+  center:
+  - 4
+  - -1.2
+  axis: x
+  expected_m: 1.2
+  measured_m: 1.15
+  ok: true
+- name: lobby
+  center:
+  - 0
+  - 1.2
+  axis: x
+  expected_m: 3.0
+  measured_m: 2.95
+  ok: true
+inputs:
+  sdf: /workspaces/vscode_ros2_workspace_kilted/src/diffrobot_decentralized/worlds/world4_hospital_ward.sdf
+  sdf_sha256: 63b9d4ea13a736771f584a34c4f04b08cabe63e414e01d1dc3d69e26907e788d
+  config: /workspaces/vscode_ros2_workspace_kilted/src/exploration_eval/worlds/world4_hospital_ward/world.yaml
+  config_sha256: e293ada5483e7eea6b845055cb66bdaba193e65153601023690e953546d982b5
+errors: []
+warnings: []

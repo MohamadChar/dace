@@ -1,0 +1,360 @@
+world_name: warehouse_floor
+resolution: 0.05
+grid:
+  width: 1187
+  height: 945
+  origin:
+  - -29.675
+  - -23.625
+scan_height: 0.18
+robot_radius: 0.125
+explore_seed:
+- 20.8
+- 0
+shapes:
+  rasterized: 29
+  below_or_above_scan: []
+explorable_m2: 1998.095
+navigable_m2: 1905.873
+doorway_m2: 14.415
+rooms:
+  open_floor:
+    explorable_m2: 1122.755
+    navigable_m2: 1090.048
+    shared: true
+  A1:
+    explorable_m2: 48.865
+    navigable_m2: 45.495
+    shared: false
+  A2:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  A3:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  A4:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  A5:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  A6:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  A7:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  A8:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  B1:
+    explorable_m2: 48.865
+    navigable_m2: 45.495
+    shared: false
+  B2:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  B3:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  B4:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  B5:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  B6:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  B7:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  B8:
+    explorable_m2: 49.708
+    navigable_m2: 46.338
+    shared: false
+  office:
+    explorable_m2: 44.768
+    navigable_m2: 42.013
+    shared: false
+  break_room:
+    explorable_m2: 22.523
+    navigable_m2: 20.703
+    shared: false
+doorway_components:
+- center:
+  - -27.525
+  - -19.5
+  area_m2: 0.435
+  connects:
+  - A1
+  - open_floor
+- center:
+  - -22.35
+  - -19.5
+  area_m2: 0.4425
+  connects:
+  - A2
+  - open_floor
+- center:
+  - -17.15
+  - -19.5
+  area_m2: 0.4425
+  connects:
+  - A3
+  - open_floor
+- center:
+  - -11.95
+  - -19.5
+  area_m2: 0.4425
+  connects:
+  - A4
+  - open_floor
+- center:
+  - -6.75
+  - -19.5
+  area_m2: 0.4425
+  connects:
+  - A5
+  - open_floor
+- center:
+  - -1.55
+  - -19.5
+  area_m2: 0.4425
+  connects:
+  - A6
+  - open_floor
+- center:
+  - 3.65
+  - -19.5
+  area_m2: 0.4425
+  connects:
+  - A7
+  - open_floor
+- center:
+  - 8.85
+  - -19.5
+  area_m2: 0.4425
+  connects:
+  - A8
+  - open_floor
+- center:
+  - -27.525
+  - -2.5
+  area_m2: 0.435
+  connects:
+  - A1
+  - open_floor
+- center:
+  - -22.35
+  - -2.5
+  area_m2: 0.4425
+  connects:
+  - A2
+  - open_floor
+- center:
+  - -17.15
+  - -2.5
+  area_m2: 0.4425
+  connects:
+  - A3
+  - open_floor
+- center:
+  - -11.95
+  - -2.5
+  area_m2: 0.4425
+  connects:
+  - A4
+  - open_floor
+- center:
+  - -6.75
+  - -2.5
+  area_m2: 0.4425
+  connects:
+  - A5
+  - open_floor
+- center:
+  - -1.55
+  - -2.5
+  area_m2: 0.4425
+  connects:
+  - A6
+  - open_floor
+- center:
+  - 3.65
+  - -2.5
+  area_m2: 0.4425
+  connects:
+  - A7
+  - open_floor
+- center:
+  - 8.85
+  - -2.5
+  area_m2: 0.4425
+  connects:
+  - A8
+  - open_floor
+- center:
+  - -27.525
+  - 2.5
+  area_m2: 0.435
+  connects:
+  - B1
+  - open_floor
+- center:
+  - -22.35
+  - 2.5
+  area_m2: 0.4425
+  connects:
+  - B2
+  - open_floor
+- center:
+  - -17.15
+  - 2.5
+  area_m2: 0.4425
+  connects:
+  - B3
+  - open_floor
+- center:
+  - -11.95
+  - 2.5
+  area_m2: 0.4425
+  connects:
+  - B4
+  - open_floor
+- center:
+  - -6.75
+  - 2.5
+  area_m2: 0.4425
+  connects:
+  - B5
+  - open_floor
+- center:
+  - -1.55
+  - 2.5
+  area_m2: 0.4425
+  connects:
+  - B6
+  - open_floor
+- center:
+  - 3.65
+  - 2.5
+  area_m2: 0.4425
+  connects:
+  - B7
+  - open_floor
+- center:
+  - 8.85
+  - 2.5
+  area_m2: 0.4425
+  connects:
+  - B8
+  - open_floor
+- center:
+  - 19.05
+  - 17.0
+  area_m2: 0.1425
+  connects:
+  - office
+  - open_floor
+- center:
+  - 27.05
+  - 17.0
+  area_m2: 0.1425
+  connects:
+  - break_room
+  - open_floor
+- center:
+  - -27.525
+  - 19.5
+  area_m2: 0.435
+  connects:
+  - B1
+  - open_floor
+- center:
+  - -22.35
+  - 19.5
+  area_m2: 0.4425
+  connects:
+  - B2
+  - open_floor
+- center:
+  - -17.15
+  - 19.5
+  area_m2: 0.4425
+  connects:
+  - B3
+  - open_floor
+- center:
+  - -11.95
+  - 19.5
+  area_m2: 0.4425
+  connects:
+  - B4
+  - open_floor
+- center:
+  - -6.75
+  - 19.5
+  area_m2: 0.4425
+  connects:
+  - B5
+  - open_floor
+- center:
+  - -1.55
+  - 19.5
+  area_m2: 0.4425
+  connects:
+  - B6
+  - open_floor
+- center:
+  - 3.65
+  - 19.5
+  area_m2: 0.4425
+  connects:
+  - B7
+  - open_floor
+- center:
+  - 8.85
+  - 19.5
+  area_m2: 0.4425
+  connects:
+  - B8
+  - open_floor
+notches_merged: 0
+door_checks:
+- name: office
+  center:
+  - 19.05
+  - 17
+  axis: x
+  expected_m: 1.0
+  measured_m: 0.95
+  ok: true
+- name: break_room
+  center:
+  - 27.05
+  - 17
+  axis: x
+  expected_m: 1.0
+  measured_m: 0.95
+  ok: true
+inputs:
+  sdf: /workspaces/vscode_ros2_workspace_kilted/src/diffrobot_decentralized/worlds/world6_warehouse.sdf
+  sdf_sha256: 17690ff7786cce0e52c7f2fdc261f78004b7b4037cc9b7dd9fa6a73fbb664ee7
+  config: /workspaces/vscode_ros2_workspace_kilted/src/exploration_eval/worlds/world6_warehouse/world.yaml
+  config_sha256: 3be24844f2cda3b5b34b59edac887cf01a4071616c56360dd1f9b4e0f4514194
+errors: []
+warnings: []

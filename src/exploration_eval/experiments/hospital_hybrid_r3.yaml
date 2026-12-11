@@ -1,0 +1,11 @@
+# Q3 hybrid, third world: hospital, 3 robots, s1-10. Reference: hospital_cmp_r3 (ours, burgard).
+name: hospital_hybrid_r3
+worlds: [world4_hospital_ward]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  burgard_ig:
+    overrides:
+      "*": { coordination_method: burgard_ig }
+timeout_s: 3000
+home_cap_s: 900

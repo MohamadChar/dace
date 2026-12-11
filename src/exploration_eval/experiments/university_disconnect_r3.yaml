@@ -1,0 +1,15 @@
+# Q6 disconnection, second world: university, 3 robots, s1-10; robot2 disconnected 150-210 s
+# (same timing as world3_disconnect_r3). Reference: university_cmp_r3 (ours, burgard).
+name: university_disconnect_r3
+worlds: [world5_university_floor]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours_disc:
+    overrides:
+      "*": { disconnect_robot: robot2, disconnect_start_s: 150.0, disconnect_duration_s: 60.0 }
+  burgard_disc:
+    overrides:
+      "*": { coordination_method: burgard, disconnect_robot: robot2, disconnect_start_s: 150.0, disconnect_duration_s: 60.0 }
+timeout_s: 1800
+home_cap_s: 900

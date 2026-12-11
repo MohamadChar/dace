@@ -1,0 +1,26 @@
+# Q6 robustness: simulated message loss, world3, 3 robots, seeds 1-10, DACE ("ours") and Burgard.
+# Loss = each robot drops every INCOMING coordination message (bids, heartbeats, claims,
+# Burgard bids) independently with probability p; mapping traffic (scans, poses) is not affected.
+# run_batch seeds the loss with the run's seed (msg_drop_seed), so runs are reproducible.
+# 0 % loss = the existing world3_cmp_r3 runs (methods "ours" and "burgard", same seeds, same start poses).
+#   ros2 run exploration_eval run_batch src/exploration_eval/experiments/world3_loss_r3.yaml --dry-run
+#   ros2 run exploration_eval run_batch src/exploration_eval/experiments/world3_loss_r3.yaml
+name: world3_loss_r3
+worlds: [world3_multi_room_complex]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours_l20:
+    overrides:
+      "*": { msg_drop_prob: 0.2 }
+  burgard_l20:
+    overrides:
+      "*": { coordination_method: burgard, msg_drop_prob: 0.2 }
+  ours_l50:
+    overrides:
+      "*": { msg_drop_prob: 0.5 }
+  burgard_l50:
+    overrides:
+      "*": { coordination_method: burgard, msg_drop_prob: 0.5 }
+timeout_s: 1800
+home_cap_s: 180

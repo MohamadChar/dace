@@ -1,0 +1,16 @@
+# Methods comparison: university, 3 robots, seeds 1-10, ours / Burgard / uncoordinated
+# (same seed -> same start poses -> paired). Settings as university_main_r3.
+name: university_cmp_r3
+worlds: [world5_university_floor]
+robots: [3]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours: {}
+  burgard:
+    overrides:
+      "*": { coordination_method: burgard }
+  uncoord:
+    overrides:
+      "*": { multi_robot_aware: false }
+timeout_s: 1800
+home_cap_s: 900

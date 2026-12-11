@@ -1,0 +1,8 @@
+name: world3_main_ours
+worlds: [world3_multi_room_complex]
+robots: [1, 2, 4, 6]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+methods:
+  ours: {}
+timeout_s: 2400
+home_cap_s: 300

@@ -1,0 +1,3 @@
+std_msgs/Header header
+string robot_id
+geometry_msgs/Point frontier_centroid

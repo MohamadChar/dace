@@ -1,0 +1,269 @@
+world_name: multi_room_complex
+resolution: 0.05
+grid:
+  width: 525
+  height: 425
+  origin:
+  - -13.125
+  - -10.625
+scan_height: 0.18
+robot_radius: 0.125
+explore_seed:
+- -2.25
+- 0.0
+shapes:
+  rasterized: 42
+  below_or_above_scan: []
+explorable_m2: 464.078
+navigable_m2: 426.748
+doorway_m2: 2.603
+rooms:
+  corridor:
+    explorable_m2: 88.405
+    navigable_m2: 79.945
+    shared: true
+  R1_grand_hall:
+    explorable_m2: 37.695
+    navigable_m2: 34.375
+    shared: false
+  R2_library:
+    explorable_m2: 38.72
+    navigable_m2: 35.5
+    shared: false
+  R3_alcove:
+    explorable_m2: 14.245
+    navigable_m2: 12.475
+    shared: false
+  R4_workshop:
+    explorable_m2: 34.255
+    navigable_m2: 31.175
+    shared: false
+  R5_lab:
+    explorable_m2: 34.37
+    navigable_m2: 31.35
+    shared: false
+  R6_utility:
+    explorable_m2: 21.67
+    navigable_m2: 19.4
+    shared: false
+  R7_west_wing:
+    explorable_m2: 50.825
+    navigable_m2: 47.385
+    shared: false
+  R8_server_room:
+    explorable_m2: 25.025
+    navigable_m2: 22.865
+    shared: false
+  R9_office:
+    explorable_m2: 24.87
+    navigable_m2: 22.6
+    shared: false
+  R10_central:
+    explorable_m2: 91.395
+    navigable_m2: 87.465
+    shared: false
+doorway_components:
+- center:
+  - -5.5
+  - -6.0
+  area_m2: 0.2175
+  connects:
+  - R4_workshop
+  - corridor
+- center:
+  - 0.0
+  - -6.0
+  area_m2: 0.1425
+  connects:
+  - R6_utility
+  - corridor
+- center:
+  - 5.5
+  - -6.0
+  area_m2: 0.2175
+  connects:
+  - R5_lab
+  - corridor
+- center:
+  - 0.0
+  - -4.0
+  area_m2: 0.2175
+  connects:
+  - R10_central
+  - corridor
+- center:
+  - 8.0
+  - -3.0
+  area_m2: 0.1425
+  connects:
+  - R9_office
+  - corridor
+- center:
+  - -8.0
+  - 0.0
+  area_m2: 0.2175
+  connects:
+  - R7_west_wing
+  - corridor
+- center:
+  - -6.0
+  - 0.0
+  area_m2: 0.2175
+  connects:
+  - R10_central
+  - corridor
+- center:
+  - 6.0
+  - 0.0
+  area_m2: 0.2175
+  connects:
+  - R10_central
+  - corridor
+- center:
+  - 8.0
+  - 3.0
+  area_m2: 0.2175
+  connects:
+  - R8_server_room
+  - corridor
+- center:
+  - 0.0
+  - 4.0
+  area_m2: 0.2175
+  connects:
+  - R10_central
+  - corridor
+- center:
+  - -5.0
+  - 6.0
+  area_m2: 0.2175
+  connects:
+  - R1_grand_hall
+  - corridor
+- center:
+  - 0.0
+  - 6.0
+  area_m2: 0.1425
+  connects:
+  - R3_alcove
+  - corridor
+- center:
+  - 5.0
+  - 6.0
+  area_m2: 0.2175
+  connects:
+  - R2_library
+  - corridor
+notches_merged: 4
+door_checks:
+- name: R1
+  center:
+  - -5.0
+  - 6.0
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: R3
+  center:
+  - 0.0
+  - 6.0
+  axis: x
+  expected_m: 1.0
+  measured_m: 0.95
+  ok: true
+- name: R2
+  center:
+  - 5.0
+  - 6.0
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: R4
+  center:
+  - -5.5
+  - -6.0
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: R6
+  center:
+  - 0.0
+  - -6.0
+  axis: x
+  expected_m: 1.0
+  measured_m: 0.95
+  ok: true
+- name: R5
+  center:
+  - 5.5
+  - -6.0
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: R7
+  center:
+  - -8.0
+  - 0.0
+  axis: y
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: R9
+  center:
+  - 8.0
+  - -3.0
+  axis: y
+  expected_m: 1.0
+  measured_m: 0.95
+  ok: true
+- name: R8
+  center:
+  - 8.0
+  - 3.0
+  axis: y
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: R10_north
+  center:
+  - 0.0
+  - 4.0
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: R10_south
+  center:
+  - 0.0
+  - -4.0
+  axis: x
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: R10_west
+  center:
+  - -6.0
+  - 0.0
+  axis: y
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+- name: R10_east
+  center:
+  - 6.0
+  - 0.0
+  axis: y
+  expected_m: 1.5
+  measured_m: 1.45
+  ok: true
+inputs:
+  sdf: /workspaces/vscode_ros2_workspace_kilted/install/share/diffrobot_decentralized/worlds/world3_multi_room_complex.sdf
+  sdf_sha256: 87eddcc4e28103a3deace911f68d6f5c5fbb1a02647ac2799d1ed4e6c9469af6
+  config: /workspaces/vscode_ros2_workspace_kilted/src/exploration_eval/worlds/world3_multi_room_complex/world.yaml
+  config_sha256: 684be1a2be84f6d82603cca94a3bc3dca284ac81d37365f41f3d4d1d7304e9c4
+errors: []
+warnings: []

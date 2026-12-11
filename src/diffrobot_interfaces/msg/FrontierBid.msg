@@ -1,0 +1,5 @@
+string robot_id
+geometry_msgs/Point frontier_centroid
+float64 score
+uint32 round_id
+geometry_msgs/Point robot_position
